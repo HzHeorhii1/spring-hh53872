@@ -1,11 +1,13 @@
-package org.example;
+package com.example.weather;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class Main {
+public class WeatherServiceApplication {
+
     public static void main(String[] args) {
-        SpringApplication.run(Main.class, args);
+        SpringApplication.run(WeatherServiceApplication.class, args);
     }
 }
+
