@@ -1,0 +1,48 @@
+<div class="details-container">
+  @if (person) {
+    <div class="details-header">
+      <h2>Szczegóły Osoby</h2>
+      <a routerLink="/" class="btn btn-secondary">Powrót do listy</a>
+    </div>
+
+    <div class="person-details">
+      <div class="detail-section">
+        <h3>Dane Osobowe</h3>
+        <div class="detail-item">
+          <span class="label">Imię:</span>
+          <span class="value">{{ person.firstName || 'Nie podano' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Nazwisko:</span>
+          <span class="value">{{ person.familyName || 'Nie podano' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Wiek:</span>
+          <span class="value">{{ person.age || 'Nie podano' }}</span>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h3>Adres</h3>
+        <div class="detail-item">
+          <span class="label">Miasto:</span>
+          <span class="value">{{ person.address.city || 'Nie podano' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Ulica:</span>
+          <span class="value">{{ person.address.street || 'Nie podano' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Kod pocztowy:</span>
+          <span class="value">{{ person.address.postCode || 'Nie podano' }}</span>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="error-state">
+      <h2>Osoba nie została znaleziona</h2>
+      <p>Osoba o podanym identyfikatorze nie istnieje.</p>
+      <a routerLink="/" class="btn btn-primary">Powrót do listy</a>
+    </div>
+  }
+</div>

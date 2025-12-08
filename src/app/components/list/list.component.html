@@ -1,0 +1,33 @@
+<div class="list-container">
+  <div class="header-actions">
+    <h2>Lista Osób</h2>
+    <a routerLink="/add" class="btn btn-primary">Dodaj Nową Osobę</a>
+  </div>
+
+  @if (persons.length === 0) {
+    <div class="empty-state">
+      <p>Brak zapisanych osób. Dodaj pierwszą osobę, klikając przycisk powyżej.</p>
+    </div>
+  } @else {
+    <div class="persons-list">
+      @for (person of persons; track $index) {
+        <div class="person-card">
+          <div class="person-info">
+            <h3>{{ person.firstName || 'Brak imienia' }} {{ person.familyName || 'Brak nazwiska' }}</h3>
+            <p class="age">Wiek: {{ person.age || 'Nie podano' }}</p>
+            <p class="address">
+              {{ person.address.city || 'Brak miasta' }}, 
+              {{ person.address.street || 'Brak ulicy' }}, 
+              {{ person.address.postCode || 'Brak kodu pocztowego' }}
+            </p>
+          </div>
+          <div class="person-actions">
+            <a [routerLink]="['/details', $index]" class="btn btn-secondary">Szczegóły</a>
+            <button (click)="delete($index)" class="btn btn-danger">Usuń</button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
+
