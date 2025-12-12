@@ -14,6 +14,8 @@ import { Person } from '../../models/person.interface';
 export class DetailsComponent implements OnInit {
   person: Person | null = null;
   personId: number | null = null;
+  loading = false;
+  error: string | null = null;
 
   constructor(
     private personService: PersonService,
@@ -24,7 +26,24 @@ export class DetailsComponent implements OnInit {
     this.route.params.subscribe(params => {
       const id = +params['id'];
       this.personId = id;
-      this.person = this.personService.getPersonById(id);
+      this.loadPerson(id);
+    });
+  }
+
+  loadPerson(id: number): void {
+    this.loading = true;
+    this.error = null;
+    this.personService.getPersonById(id).subscribe({
+      next: (data) => {
+        this.person = data;
+        this.loading = false;
+      },
+      error: (err) => {
+        this.error = err.message || 'Wystąpił błąd podczas ładowania danych';
+        this.loading = false;
+        this.person = null;
+        console.error('Error loading person:', err);
+      }
     });
   }
 }

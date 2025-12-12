@@ -25,6 +25,30 @@
   color: #666;
 }
 
+.loading-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+}
+
+.loading-state p {
+  font-size: 16px;
+}
+
+.error-state {
+  text-align: center;
+  padding: 40px 20px;
+  background: #ffebee;
+  border-radius: 8px;
+  border-left: 4px solid #f44336;
+}
+
+.error-state p {
+  color: #c62828;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
 .persons-list {
   display: flex;
   flex-direction: column;

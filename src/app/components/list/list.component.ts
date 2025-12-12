@@ -13,6 +13,8 @@ import { Person } from '../../models/person.interface';
 })
 export class ListComponent implements OnInit {
   persons: Person[] = [];
+  loading = false;
+  error: string | null = null;
 
   constructor(private personService: PersonService) { }
 
@@ -21,13 +23,40 @@ export class ListComponent implements OnInit {
   }
 
   loadPersons(): void {
-    this.persons = this.personService.getAllPersons();
+    this.loading = true;
+    this.error = null;
+    this.personService.getAllPersons().subscribe({
+      next: (data) => {
+        this.persons = data;
+        this.loading = false;
+      },
+      error: (err) => {
+        this.error = err.message || 'Wystąpił błąd podczas ładowania danych';
+        this.loading = false;
+        console.error('Error loading persons:', err);
+      }
+    });
   }
 
-  delete(index: number): void {
+  delete(person: Person): void {
+    if (!person.id) {
+      console.error('Person ID is missing');
+      return;
+    }
+
     if (confirm('Czy na pewno chcesz usunąć tę osobę?')) {
-      this.personService.deletePerson(index);
-      this.loadPersons();
+      this.loading = true;
+      this.error = null;
+      this.personService.deletePerson(person.id).subscribe({
+        next: () => {
+          this.loadPersons();
+        },
+        error: (err) => {
+          this.error = err.message || 'Wystąpił błąd podczas usuwania osoby';
+          this.loading = false;
+          console.error('Error deleting person:', err);
+        }
+      });
     }
   }
 }

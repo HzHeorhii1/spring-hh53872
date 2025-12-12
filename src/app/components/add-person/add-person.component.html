@@ -4,7 +4,13 @@
     <a routerLink="/" class="btn btn-secondary">Powrót do listy</a>
   </div>
 
-  <form (ngSubmit)="save()" class="person-form">
+  @if (error) {
+    <div class="error-state">
+      <p>{{ error }}</p>
+    </div>
+  }
+
+  <form (ngSubmit)="save()" class="person-form" [class.disabled]="loading">
     <div class="form-section">
       <h3>Dane Osobowe</h3>
       
@@ -81,7 +87,9 @@
     </div>
 
     <div class="form-actions">
-      <button type="submit" class="btn btn-primary">Zapisz</button>
+      <button type="submit" class="btn btn-primary" [disabled]="loading">
+        {{ loading ? 'Zapisywanie...' : 'Zapisz' }}
+      </button>
       <a routerLink="/" class="btn btn-cancel">Anuluj</a>
     </div>
   </form>

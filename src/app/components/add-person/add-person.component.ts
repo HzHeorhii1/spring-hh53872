@@ -16,6 +16,8 @@ export class AddPersonComponent {
   person: Person = {
     address: {}
   };
+  loading = false;
+  error: string | null = null;
 
   constructor(
     private personService: PersonService,
@@ -23,8 +25,18 @@ export class AddPersonComponent {
   ) { }
 
   save(): void {
-    this.personService.addPerson(this.person);
-    this.router.navigate(['/']);
+    this.loading = true;
+    this.error = null;
+    this.personService.addPerson(this.person).subscribe({
+      next: () => {
+        this.router.navigate(['/']);
+      },
+      error: (err) => {
+        this.error = err.message || 'Wystąpił błąd podczas zapisywania osoby';
+        this.loading = false;
+        console.error('Error adding person:', err);
+      }
+    });
   }
 }
 
