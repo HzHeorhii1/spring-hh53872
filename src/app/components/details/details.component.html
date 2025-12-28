@@ -1,52 +1,57 @@
-<div class="details-container">
-  <div class="details-header">
-    <h2>Szczegóły Osoby</h2>
-    <a routerLink="/" class="btn btn-secondary">Powrót do listy</a>
-  </div>
+<mat-card class="details-container">
+    <div class="details-header">
+      <h2>Szczegóły Osoby</h2>
+      <button mat-raised-button color="accent" routerLink="/">Powrót do listy</button>
+    </div>
 
   @if (loading) {
     <div class="loading-state">
+      <mat-spinner diameter="50"></mat-spinner>
       <p>Ładowanie danych...</p>
     </div>
   } @else if (error || !person) {
-    <div class="error-state">
+    <mat-card class="error-state">
       <h2>Osoba nie została znaleziona</h2>
       <p>{{ error || 'Osoba o podanym identyfikatorze nie istnieje.' }}</p>
-      <a routerLink="/" class="btn btn-primary">Powrót do listy</a>
-    </div>
+      <button mat-raised-button color="primary" routerLink="/">Powrót do listy</button>
+    </mat-card>
   } @else {
     <div class="person-details">
-      <div class="detail-section">
+      <mat-card class="detail-section">
         <h3>Dane Osobowe</h3>
-        <div class="detail-item">
-          <span class="label">Imię:</span>
-          <span class="value">{{ person.firstName || 'Nie podano' }}</span>
-        </div>
-        <div class="detail-item">
-          <span class="label">Nazwisko:</span>
-          <span class="value">{{ person.familyName || 'Nie podano' }}</span>
-        </div>
-        <div class="detail-item">
-          <span class="label">Wiek:</span>
-          <span class="value">{{ person.age || 'Nie podano' }}</span>
-        </div>
-      </div>
+        <mat-list>
+          <mat-list-item>
+            <span class="label">Imię:</span>
+            <span class="value">{{ person.firstName || 'Nie podano' }}</span>
+          </mat-list-item>
+          <mat-list-item>
+            <span class="label">Nazwisko:</span>
+            <span class="value">{{ person.familyName || 'Nie podano' }}</span>
+          </mat-list-item>
+          <mat-list-item>
+            <span class="label">Wiek:</span>
+            <span class="value">{{ person.age || 'Nie podano' }}</span>
+          </mat-list-item>
+        </mat-list>
+      </mat-card>
 
-      <div class="detail-section">
+      <mat-card class="detail-section">
         <h3>Adres</h3>
-        <div class="detail-item">
-          <span class="label">Miasto:</span>
-          <span class="value">{{ person.address.city || 'Nie podano' }}</span>
-        </div>
-        <div class="detail-item">
-          <span class="label">Ulica:</span>
-          <span class="value">{{ person.address.street || 'Nie podano' }}</span>
-        </div>
-        <div class="detail-item">
-          <span class="label">Kod pocztowy:</span>
-          <span class="value">{{ person.address.postCode || 'Nie podano' }}</span>
-        </div>
-      </div>
+        <mat-list>
+          <mat-list-item>
+            <span class="label">Miasto:</span>
+            <span class="value">{{ person.address.city || 'Nie podano' }}</span>
+          </mat-list-item>
+          <mat-list-item>
+            <span class="label">Ulica:</span>
+            <span class="value">{{ person.address.street || 'Nie podano' }}</span>
+          </mat-list-item>
+          <mat-list-item>
+            <span class="label">Kod pocztowy:</span>
+            <span class="value">{{ person.address.postCode || 'Nie podano' }}</span>
+          </mat-list-item>
+        </mat-list>
+      </mat-card>
     </div>
   }
-</div>
+</mat-card>

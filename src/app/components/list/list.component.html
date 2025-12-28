@@ -1,26 +1,27 @@
 <div class="list-container">
   <div class="header-actions">
     <h2>Lista Osób</h2>
-    <a routerLink="/add" class="btn btn-primary">Dodaj Nową Osobę</a>
+    <button mat-raised-button color="primary" routerLink="/add">Dodaj Nową Osobę</button>
   </div>
 
   @if (loading) {
     <div class="loading-state">
+      <mat-spinner diameter="50"></mat-spinner>
       <p>Ładowanie danych...</p>
     </div>
   } @else if (error) {
-    <div class="error-state">
+    <mat-card class="error-state">
       <p>{{ error }}</p>
-      <button (click)="loadPersons()" class="btn btn-primary">Spróbuj ponownie</button>
-    </div>
+      <button mat-raised-button color="primary" (click)="loadPersons()">Spróbuj ponownie</button>
+    </mat-card>
   } @else if (persons.length === 0) {
-    <div class="empty-state">
+    <mat-card class="empty-state">
       <p>Brak zapisanych osób. Dodaj pierwszą osobę, klikając przycisk powyżej.</p>
-    </div>
+    </mat-card>
   } @else {
     <div class="persons-list">
       @for (person of persons; track person.id) {
-        <div class="person-card">
+        <mat-card class="person-card">
           <div class="person-info">
             <h3>{{ person.firstName || 'Brak imienia' }} {{ person.familyName || 'Brak nazwiska' }}</h3>
             <p class="age">Wiek: {{ person.age || 'Nie podano' }}</p>
@@ -31,10 +32,10 @@
             </p>
           </div>
           <div class="person-actions">
-            <a [routerLink]="['/details', person.id]" class="btn btn-secondary">Szczegóły</a>
-            <button (click)="delete(person)" class="btn btn-danger">Usuń</button>
+            <button mat-raised-button color="accent" [routerLink]="['/details', person.id]">Szczegóły</button>
+            <button mat-raised-button color="warn" (click)="delete(person)">Usuń</button>
           </div>
-        </div>
+        </mat-card>
       }
     </div>
   }

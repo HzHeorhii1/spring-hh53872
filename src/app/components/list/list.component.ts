@@ -3,11 +3,24 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { PersonService } from '../../services/person.service';
 import { Person } from '../../models/person.interface';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatDialogModule, MatDialog } from '@angular/material/dialog';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-list',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [
+    CommonModule, 
+    RouterModule,
+    MatCardModule,
+    MatButtonModule,
+    MatProgressSpinnerModule,
+    MatDialogModule,
+    MatSnackBarModule
+  ],
   templateUrl: './list.component.html',
   styleUrl: './list.component.css'
 })
@@ -16,7 +29,10 @@ export class ListComponent implements OnInit {
   loading = false;
   error: string | null = null;
 
-  constructor(private personService: PersonService) { }
+  constructor(
+    private personService: PersonService,
+    private dialog: MatDialog
+  ) { }
 
   ngOnInit(): void {
     this.loadPersons();
@@ -49,7 +65,7 @@ export class ListComponent implements OnInit {
       this.error = null;
       this.personService.deletePerson(person.id).subscribe({
         next: () => {
-          this.loadPersons();
+      this.loadPersons();
         },
         error: (err) => {
           this.error = err.message || 'Wystąpił błąd podczas usuwania osoby';

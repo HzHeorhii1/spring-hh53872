@@ -1,7 +1,7 @@
-<div class="add-person-container">
+<mat-card class="add-person-container">
   <div class="form-header">
     <h2>Dodaj Nową Osobę</h2>
-    <a routerLink="/" class="btn btn-secondary">Powrót do listy</a>
+    <button mat-raised-button color="accent" routerLink="/">Powrót do listy</button>
   </div>
 
   @if (error) {
@@ -11,87 +11,87 @@
   }
 
   <form (ngSubmit)="save()" class="person-form" [class.disabled]="loading">
-    <div class="form-section">
+    <mat-card class="form-section">
       <h3>Dane Osobowe</h3>
       
-      <div class="form-group">
-        <label for="firstName">Imię:</label>
+      <mat-form-field class="form-group">
+        <mat-label>Imię</mat-label>
         <input 
+          matInput
           type="text" 
           id="firstName" 
           name="firstName" 
           [(ngModel)]="person.firstName"
-          class="form-control"
         >
-      </div>
+      </mat-form-field>
 
-      <div class="form-group">
-        <label for="familyName">Nazwisko:</label>
+      <mat-form-field class="form-group">
+        <mat-label>Nazwisko</mat-label>
         <input 
+          matInput
           type="text" 
           id="familyName" 
           name="familyName" 
           [(ngModel)]="person.familyName"
-          class="form-control"
         >
-      </div>
+      </mat-form-field>
 
-      <div class="form-group">
-        <label for="age">Wiek:</label>
+      <mat-form-field class="form-group">
+        <mat-label>Wiek</mat-label>
         <input 
+          matInput
           type="number" 
           id="age" 
           name="age" 
           [(ngModel)]="person.age"
-          class="form-control"
           min="0"
         >
-      </div>
-    </div>
+      </mat-form-field>
+    </mat-card>
 
-    <div class="form-section">
+    <mat-card class="form-section">
       <h3>Adres</h3>
       
-      <div class="form-group">
-        <label for="city">Miasto:</label>
+      <mat-form-field class="form-group">
+        <mat-label>Miasto</mat-label>
         <input 
+          matInput
           type="text" 
           id="city" 
           name="city" 
           [(ngModel)]="person.address.city"
-          class="form-control"
         >
-      </div>
+      </mat-form-field>
 
-      <div class="form-group">
-        <label for="street">Ulica:</label>
+      <mat-form-field class="form-group">
+        <mat-label>Ulica</mat-label>
         <input 
+          matInput
           type="text" 
           id="street" 
           name="street" 
           [(ngModel)]="person.address.street"
-          class="form-control"
         >
-      </div>
+      </mat-form-field>
 
-      <div class="form-group">
-        <label for="postCode">Kod pocztowy:</label>
+      <mat-form-field class="form-group">
+        <mat-label>Kod pocztowy</mat-label>
         <input 
+          matInput
           type="text" 
           id="postCode" 
           name="postCode" 
           [(ngModel)]="person.address.postCode"
-          class="form-control"
         >
-      </div>
-    </div>
+      </mat-form-field>
+    </mat-card>
 
     <div class="form-actions">
-      <button type="submit" class="btn btn-primary" [disabled]="loading">
+      <button mat-raised-button type="submit" color="primary" [disabled]="loading">
         {{ loading ? 'Zapisywanie...' : 'Zapisz' }}
       </button>
-      <a routerLink="/" class="btn btn-cancel">Anuluj</a>
+      <button mat-raised-button routerLink="/" color="warn">Anuluj</button>
     </div>
   </form>
-</div>
+</mat-card>
 

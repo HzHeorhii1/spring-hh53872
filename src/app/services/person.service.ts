@@ -8,7 +8,7 @@ import { Person } from '../models/person.interface';
   providedIn: 'root'
 })
 export class PersonService {
-  private readonly apiUrl = 'http://localhost:8080/api/persons';
+  private readonly apiUrl = 'http://localhost:8081/api/persons';
 
   constructor(private http: HttpClient) { }
 

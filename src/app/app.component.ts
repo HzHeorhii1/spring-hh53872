@@ -1,33 +1,34 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { MatToolbarModule } from '@angular/material/toolbar';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, MatToolbarModule],
   template: `
     <div class="container">
-      <header>
+      <mat-toolbar color="primary">
         <h1>Zarządzanie Danymi Osobowymi</h1>
-      </header>
+      </mat-toolbar>
       <main>
         <router-outlet></router-outlet>
       </main>
     </div>
   `,
   styles: [`
-    header {
-      background-color: #2196F3;
-      color: white;
-      padding: 20px;
+    mat-toolbar {
       margin-bottom: 20px;
       border-radius: 8px;
       box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      padding: 20px;
     }
 
-    header h1 {
+    mat-toolbar h1 {
       margin: 0;
-      font-size: 24px;
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
     }
 
     main {
